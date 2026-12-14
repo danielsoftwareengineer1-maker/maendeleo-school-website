@@ -167,12 +167,12 @@ a {
 }
 
 .nav-links a:not(.btn-portal):hover::after,
-.nav-links a.active::after {
+.nav-links a:not(.btn-portal).active::after {
     width: 100%;
 }
 
 .nav-links a:not(.btn-portal):hover,
-.nav-links a.active {
+.nav-links a:not(.btn-portal).active {
     color: var(--white);
 }
 
@@ -237,10 +237,11 @@ a {
     }
 
     .nav-links {
-        position: absolute;
+        position: fixed;
         top: 76px;
         left: 0;
-        width: 100%;
+        width: min(320px, 85vw);
+        height: calc(100vh - 76px);
         background-color: var(--ocean-blue-dark);
         flex-direction: column;
         align-items: stretch;
@@ -248,11 +249,18 @@ a {
         gap: 1rem;
         border-bottom: 1px solid rgba(205, 238, 250, 0.16);
         box-shadow: 0 12px 24px rgba(13, 7, 43, 0.35);
-        display: none;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
     }
 
     .nav-links.open {
-        display: flex;
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 0.3s ease;
     }
 }
 
