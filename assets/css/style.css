@@ -1,22 +1,26 @@
 /* =========================================
-   1. VARIABLES & RESET
+1. VARIABLES & RESET
    ========================================= */
 :root {
-    --ocean-blue: #2872A1;
-    --ocean-blue-dark: #1d5477;
-    --cloudy-sky: #CBDDE9;
-    --cloudy-sky-light: #eef5f9;
-    --text-dark: #1e293b;
-    --text-muted: #64748b;
+    --ocean-blue: #2f80d0;
+    --ocean-blue-dark: #162a56;
+    --deep-indigo: #0d072b;
+    --cloudy-sky: #9ad8f0;
+    --cloudy-sky-light: #e8f4fb;
+    --accent-light: #cdeefa;
+    --text-dark: #1f2d3d;
+    --text-muted: #4b6584;
     --white: #ffffff;
-    --bg-light: #f8fafc;
-    --border-color: #e2e8f0;
-    --font-heading: 'Poppins', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --bg-light: #f4f9fd;
+    --border-color: #d6e6f2;
+    --font-heading: 'Work Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
     --transition: all 0.3s ease;
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -46,13 +50,14 @@ a {
 }
 
 /* =========================================
-   2. TOP CONTACT BAR
+2. TOP CONTACT BAR
    ========================================= */
 .top-bar {
-    background-color: var(--ocean-blue-dark);
-    color: var(--white);
-    font-size: 0.85rem;
-    padding: 0.5rem 0;
+    background-color: var(--deep-indigo);
+    color: var(--accent-light);
+    font-size: 0.82rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(205, 238, 250, 0.12);
 }
 
 .top-bar-content {
@@ -69,15 +74,16 @@ a {
 }
 
 .contact-links a:hover {
-    color: var(--cloudy-sky);
+    color: var(--white);
 }
 
 /* =========================================
-   3. HEADER & NAVIGATION
+3. HEADER & NAVIGATION
    ========================================= */
 .main-header {
-    background-color: var(--white);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(90deg, #13244a 0%, #19356b 55%, #121c3d 100%);
+    box-shadow: 0 4px 18px rgba(13, 7, 43, 0.18);
+    border-bottom: 1px solid rgba(205, 238, 250, 0.14);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -87,27 +93,26 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 80px;
+    gap: 1rem;
+    height: 76px;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
 }
 
 .brand-logo {
-    width: 45px;
-    height: 45px;
-    background-color: var(--ocean-blue);
-    color: var(--white);
+    width: 48px;
+    height: 48px;
+    background-color: var(--white);
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.25rem;
+    padding: 3px;
+    object-fit: contain;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(13, 7, 43, 0.25);
 }
 
 .brand-text {
@@ -117,52 +122,78 @@ a {
 
 .school-name {
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--white);
     line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 
 .school-sub {
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.72rem;
+    color: var(--accent-light);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
+    opacity: 0.9;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
-    font-size: 0.95rem;
+    gap: 1.25rem;
+    font-size: 0.88rem;
     font-weight: 500;
 }
 
+.nav-links a {
+    white-space: nowrap;
+}
+
 .nav-links a:not(.btn-portal) {
-    color: var(--text-dark);
-    transition: var(--transition);
+    position: relative;
+    color: rgba(255, 255, 255, 0.84);
+    transition: color 0.25s ease;
+}
+
+.nav-links a:not(.btn-portal)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-light);
+    transition: width 0.25s ease;
+}
+
+.nav-links a:not(.btn-portal):hover::after,
+.nav-links a.active::after {
+    width: 100%;
 }
 
 .nav-links a:not(.btn-portal):hover,
 .nav-links a.active {
-    color: var(--ocean-blue);
-    font-weight: 600;
+    color: var(--white);
 }
 
 .btn-portal {
-    background-color: var(--cloudy-sky);
-    color: var(--ocean-blue-dark);
+    background-color: var(--accent-light);
+    color: var(--deep-indigo);
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 0.875rem;
-    padding: 0.6rem 1.25rem;
+    font-size: 0.84rem;
+    padding: 0.55rem 1.1rem;
     border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: var(--transition);
 }
 
 .btn-portal:hover {
     background-color: var(--ocean-blue);
     color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(47, 128, 208, 0.35);
 }
 
 .mobile-only {
@@ -181,14 +212,14 @@ a {
 
 .menu-toggle span {
     width: 25px;
-    height: 3px;
-    background-color: var(--text-dark);
+    height: 2.5px;
+    background-color: var(--white);
     border-radius: 2px;
     transition: var(--transition);
 }
 
 /* =========================================
-   4. RESPONSIVE NAVIGATION
+4. RESPONSIVE NAVIGATION
    ========================================= */
 @media (max-width: 992px) {
     .desktop-only {
@@ -207,16 +238,16 @@ a {
 
     .nav-links {
         position: absolute;
-        top: 80px;
+        top: 76px;
         left: 0;
         width: 100%;
-        background-color: var(--white);
+        background-color: var(--ocean-blue-dark);
         flex-direction: column;
         align-items: stretch;
         padding: 1.5rem;
         gap: 1rem;
-        border-bottom: 1px solid var(--border-color);
-        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid rgba(205, 238, 250, 0.16);
+        box-shadow: 0 12px 24px rgba(13, 7, 43, 0.35);
         display: none;
     }
 
@@ -230,201 +261,238 @@ a {
         justify-content: center;
         text-align: center;
     }
+
     .school-name {
         font-size: 0.9rem;
     }
 }
 
 /* =========================================
-   5. HERO SECTION
+5. HERO SECTION
    ========================================= */
 .hero-section {
-    padding: 5rem 0;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--cloudy-sky-light) 100%);
+    padding: 3.5rem 0 4rem;
+    background:
+        radial-gradient(circle at 96% 10%, rgba(13, 7, 43, 0.92) 0%, rgba(13, 7, 43, 0) 30%),
+        linear-gradient(115deg,
+            #7fd0ee 0%,
+            #57b2e3 26%,
+            #3584cf 54%,
+            #214f91 80%,
+            #162a56 100%
+        );
     overflow: hidden;
 }
 
 .hero-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.05fr 0.95fr;
     gap: 3rem;
     align-items: center;
 }
 
 .hero-badge {
     display: inline-block;
-    background-color: var(--cloudy-sky);
-    color: var(--ocean-blue-dark);
-    padding: 0.4rem 1rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    color: var(--text-dark);
+    padding: 0.38rem 0.95rem;
     border-radius: 50px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .hero-title {
     font-family: var(--font-heading);
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.15;
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
     color: var(--text-dark);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 }
 
 .hero-title .highlight {
-    color: var(--ocean-blue);
+    color: var(--white);
+    font-weight: 600;
 }
 
 .hero-description {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
+    font-size: 1.03rem;
+    color: var(--text-dark);
+    opacity: 0.9;
+    margin-bottom: 1.75rem;
     max-width: 540px;
 }
 
 .hero-buttons {
     display: flex;
     gap: 1rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2.25rem;
 }
 
 .btn-primary {
-    background-color: var(--ocean-blue);
+    background-color: var(--ocean-blue-dark);
     color: var(--white);
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 500;
     padding: 0.8rem 1.75rem;
-    border-radius: 10px;
+    border-radius: 8px;
     transition: var(--transition);
-    box-shadow: 0 4px 12px rgba(40, 114, 161, 0.2);
+    box-shadow: 0 6px 16px rgba(13, 7, 43, 0.22);
 }
 
 .btn-primary:hover {
-    background-color: var(--ocean-blue-dark);
-    transform: translateY(-2px);
+    background-color: var(--ocean-blue);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(13, 7, 43, 0.32);
+    outline: 2px solid rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary {
-    background-color: var(--white);
+    background-color: rgba(255, 255, 255, 0.92);
     color: var(--text-dark);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 500;
     padding: 0.8rem 1.75rem;
-    border-radius: 10px;
+    border-radius: 8px;
     transition: var(--transition);
 }
 
 .btn-secondary:hover {
-    background-color: var(--bg-light);
-    border-color: var(--ocean-blue);
-    color: var(--ocean-blue);
+    background-color: var(--cloudy-sky-light);
+    color: var(--deep-indigo);
+    border-color: var(--accent-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(13, 7, 43, 0.24);
 }
 
 .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(31, 45, 61, 0.18);
 }
 
 .stat-number {
     display: block;
     font-family: var(--font-heading);
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     font-weight: 700;
-    color: var(--ocean-blue);
-    line-height: 1;
+    color: var(--white);
+    line-height: 1.05;
 }
 
 .stat-label {
     font-size: 0.8rem;
-    color: var(--text-muted);
+    color: var(--accent-light);
     font-weight: 500;
 }
 
-/* Hero Visual / Card */
+/* Hero Visual — frameless clean card */
 .hero-visual {
     position: relative;
 }
 
 .hero-card {
-    background-color: var(--white);
-    padding: 0.75rem;
-    border-radius: 20px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 22px 40px rgba(13, 7, 43, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: var(--ocean-blue-dark);
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    box-shadow: inset 0 0 28px rgba(13, 7, 43, 0.22);
+    pointer-events: none;
 }
 
 .hero-img {
     width: 100%;
-    height: 420px;
+    aspect-ratio: 4 / 3;
+    height: auto;
     object-fit: cover;
-    border-radius: 14px;
+    object-position: center 40%;
+    display: block;
 }
 
 .floating-badge {
     position: absolute;
-    bottom: -1.5rem;
-    left: 2rem;
-    background-color: var(--white);
-    padding: 0.75rem 1.25rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    bottom: 1rem;
+    left: 1rem;
+    background-color: rgba(19, 36, 74, 0.88);
+    backdrop-filter: blur(8px);
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
     font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text-dark);
-    border: 1px solid var(--border-color);
+    font-weight: 500;
+    font-size: 0.84rem;
+    color: var(--white);
+    border: 1px solid rgba(205, 238, 250, 0.25);
+    z-index: 2;
 }
 
-/* Responsive adjustments for Hero */
 @media (max-width: 992px) {
+    .hero-section {
+        padding: 2.5rem 0 3rem;
+    }
+
     .hero-container {
         grid-template-columns: 1fr;
         text-align: center;
     }
+
     .hero-description {
         margin-left: auto;
         margin-right: auto;
     }
+
     .hero-buttons {
         justify-content: center;
     }
+
     .hero-stats {
         max-width: 450px;
         margin: 0 auto;
     }
-    .hero-img {
-        height: 320px;
-    }
+
     .floating-badge {
         left: 50%;
         transform: translateX(-50%);
-        bottom: -1rem;
+        bottom: 1rem;
         white-space: nowrap;
     }
 }
 
 @media (max-width: 576px) {
     .hero-title {
-        font-size: 2.25rem;
+        font-size: 2.2rem;
     }
+
     .hero-buttons {
         flex-direction: column;
     }
 }
 
 /* =========================================
-   6. SHARED SECTION UTILITIES
+6. SHARED SECTION UTILITIES
    ========================================= */
 .section-tag {
     display: inline-block;
     color: var(--ocean-blue);
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 0.85rem;
+    font-weight: 600;
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 0.5rem;
@@ -432,10 +500,11 @@ a {
 
 .section-title {
     font-family: var(--font-heading);
-    font-size: 2.25rem;
-    font-weight: 700;
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--text-dark);
-    line-height: 1.25;
+    line-height: 1.22;
     margin-bottom: 1rem;
 }
 
@@ -447,11 +516,11 @@ a {
 
 .section-subtitle {
     color: var(--text-muted);
-    font-size: 1.05rem;
+    font-size: 1.03rem;
 }
 
 /* =========================================
-   7. ABOUT US SECTION
+7. ABOUT US SECTION
    ========================================= */
 .about-section {
     padding: 5.5rem 0;
@@ -471,40 +540,42 @@ a {
 
 .about-img {
     width: 100%;
-    height: 440px;
+    aspect-ratio: 4 / 3;
+    height: auto;
     object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(22, 42, 86, 0.1);
+    display: block;
 }
 
 .experience-badge {
     position: absolute;
-    bottom: 1.5rem;
-    right: -1.5rem;
-    background-color: var(--ocean-blue);
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background-color: var(--ocean-blue-dark);
     color: var(--white);
-    padding: 1.25rem 1.5rem;
-    border-radius: 14px;
-    box-shadow: 0 10px 20px rgba(40, 114, 161, 0.25);
+    padding: 1.1rem 1.4rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(13, 7, 43, 0.25);
     display: flex;
     flex-direction: column;
 }
 
 .exp-title {
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-weight: 600;
+    font-size: 1.15rem;
 }
 
 .exp-sub {
     font-size: 0.8rem;
-    color: var(--cloudy-sky);
+    color: var(--accent-light);
 }
 
 .about-text {
     color: var(--text-muted);
     margin-bottom: 1.25rem;
-    font-size: 1.02rem;
+    font-size: 1rem;
 }
 
 .mv-grid {
@@ -512,6 +583,10 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
     margin-top: 2rem;
+}
+
+.mv-grid .mv-card:last-child {
+    grid-column: 1 / -1;
 }
 
 .mv-card {
@@ -535,7 +610,7 @@ a {
 }
 
 /* =========================================
-   8. ACADEMIC OFFERINGS SECTION
+8. ACADEMIC OFFERINGS SECTION
    ========================================= */
 .academics-section {
     padding: 5.5rem 0;
@@ -554,24 +629,24 @@ a {
     border-radius: 16px;
     border: 1px solid var(--border-color);
     transition: var(--transition);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 4px 10px rgba(22, 42, 86, 0.03);
 }
 
 .academic-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 15px 30px rgba(40, 114, 161, 0.1);
+    box-shadow: 0 15px 30px rgba(22, 42, 86, 0.1);
     border-color: var(--cloudy-sky);
 }
 
 .academic-card.featured-card {
-    border-top: 5px solid var(--ocean-blue);
+    border-top: 4px solid var(--ocean-blue);
     background: linear-gradient(to bottom, var(--cloudy-sky-light) 0%, var(--white) 35%);
 }
 
 .card-icon {
     width: 54px;
     height: 54px;
-    background-color: var(--cloudy-sky);
+    background-color: var(--cloudy-sky-light);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -582,14 +657,14 @@ a {
 
 .academic-card h3 {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: var(--text-dark);
     margin-bottom: 0.75rem;
 }
 
 .academic-card p {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     margin-bottom: 1.5rem;
 }
 
@@ -606,17 +681,14 @@ a {
 }
 
 /* =========================================
-   9. RESPONSIVE ADJUSTMENTS (ABOUT & ACADEMICS)
+9. RESPONSIVE ADJUSTMENTS (ABOUT & ACADEMICS)
    ========================================= */
 @media (max-width: 992px) {
     .about-container {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
-    .experience-badge {
-        right: 1rem;
-        bottom: 1rem;
-    }
+
     .academics-grid {
         grid-template-columns: 1fr;
     }
@@ -626,13 +698,14 @@ a {
     .mv-grid {
         grid-template-columns: 1fr;
     }
+
     .section-title {
         font-size: 1.85rem;
     }
 }
 
 /* =========================================
-   10. TEACHERS GALLERY SECTION
+10. TEACHERS GALLERY SECTION
    ========================================= */
 .teachers-section {
     padding: 5.5rem 0;
@@ -655,13 +728,13 @@ a {
 
 .teacher-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 15px 30px rgba(40, 114, 161, 0.12);
+    box-shadow: 0 15px 30px rgba(22, 42, 86, 0.12);
     border-color: var(--cloudy-sky);
 }
 
 .teacher-img-wrapper {
     width: 100%;
-    height: 250px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background-color: var(--cloudy-sky-light);
 }
@@ -670,6 +743,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.4s ease;
 }
 
@@ -683,7 +757,7 @@ a {
 
 .teacher-role {
     display: inline-block;
-    background-color: var(--cloudy-sky);
+    background-color: var(--cloudy-sky-light);
     color: var(--ocean-blue-dark);
     font-size: 0.75rem;
     font-weight: 600;
@@ -694,7 +768,7 @@ a {
 
 .teacher-info h3 {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: var(--text-dark);
     margin-bottom: 0.5rem;
 }
@@ -706,7 +780,7 @@ a {
 }
 
 /* =========================================
-   11. VIBRANT CAMPUS LIFE SECTION
+11. VIBRANT CAMPUS LIFE SECTION
    ========================================= */
 .campus-section {
     padding: 5.5rem 0;
@@ -726,7 +800,7 @@ a {
     color: var(--text-dark);
     border: 1px solid var(--border-color);
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.88rem;
     padding: 0.6rem 1.25rem;
     border-radius: 50px;
@@ -734,11 +808,18 @@ a {
     transition: var(--transition);
 }
 
-.filter-btn:hover,
-.filter-btn.active {
+.filter-btn:hover {
     background-color: var(--ocean-blue);
     color: var(--white);
     border-color: var(--ocean-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(47, 128, 208, 0.22);
+}
+
+.filter-btn.active {
+    background-color: var(--ocean-blue-dark);
+    color: var(--white);
+    border-color: var(--ocean-blue-dark);
 }
 
 .campus-grid {
@@ -749,10 +830,10 @@ a {
 
 .campus-card {
     position: relative;
-    height: 260px;
+    aspect-ratio: 4 / 3;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 20px rgba(22, 42, 86, 0.08);
     transition: var(--transition);
 }
 
@@ -764,6 +845,7 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
 }
 
@@ -774,7 +856,7 @@ a {
 .campus-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(29, 84, 119, 0.9) 0%, rgba(29, 84, 119, 0.2) 55%, transparent 100%);
+    background: linear-gradient(to top, rgba(13, 7, 43, 0.88) 0%, rgba(22, 42, 86, 0.25) 55%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -786,24 +868,25 @@ a {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: var(--cloudy-sky);
+    color: var(--accent-light);
     font-weight: 600;
     margin-bottom: 0.25rem;
 }
 
 .campus-overlay h4 {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 600;
 }
 
 /* =========================================
-   12. RESPONSIVE ADJUSTMENTS (TEACHERS & CAMPUS)
+12. RESPONSIVE ADJUSTMENTS (TEACHERS & CAMPUS)
    ========================================= */
 @media (max-width: 1024px) {
     .teachers-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .campus-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -817,7 +900,7 @@ a {
 }
 
 /* =========================================
-   13. NEWS & EVENTS SECTION
+13. NEWS & EVENTS SECTION
    ========================================= */
 .news-section {
     padding: 5.5rem 0;
@@ -832,11 +915,11 @@ a {
 
 .column-heading {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     color: var(--ocean-blue-dark);
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--cloudy-sky);
+    border-bottom: 2px solid var(--cloudy-sky-light);
 }
 
 .news-column {
@@ -869,7 +952,7 @@ a {
 
 .news-card h4 {
     font-family: var(--font-heading);
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     color: var(--text-dark);
     margin-bottom: 0.5rem;
 }
@@ -892,11 +975,11 @@ a {
     background-color: var(--cloudy-sky-light);
     padding: 1.25rem;
     border-radius: 14px;
-    border: 1px solid var(--cloudy-sky);
+    border: 1px solid var(--border-color);
 }
 
 .event-date-box {
-    background-color: var(--ocean-blue);
+    background-color: var(--ocean-blue-dark);
     color: var(--white);
     min-width: 68px;
     height: 68px;
@@ -919,6 +1002,7 @@ a {
     font-weight: 600;
     letter-spacing: 0.5px;
     margin-top: 0.2rem;
+    color: var(--accent-light);
 }
 
 .event-details h4 {
@@ -934,7 +1018,7 @@ a {
 }
 
 /* =========================================
-   14. CONTACT & ADMISSIONS SECTION
+14. CONTACT & ADMISSIONS SECTION
    ========================================= */
 .contact-section {
     padding: 5.5rem 0;
@@ -953,13 +1037,13 @@ a {
     padding: 2.25rem;
     border-radius: 18px;
     border: 1px solid var(--border-color);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 8px 20px rgba(22, 42, 86, 0.03);
 }
 
 .contact-info-box h3,
 .contact-form-box h3 {
     font-family: var(--font-heading);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     color: var(--text-dark);
     margin-bottom: 0.75rem;
 }
@@ -1058,7 +1142,7 @@ a {
     outline: none;
     border-color: var(--ocean-blue);
     background-color: var(--white);
-    box-shadow: 0 0 0 3px rgba(40, 114, 161, 0.15);
+    box-shadow: 0 0 0 3px rgba(47, 128, 208, 0.15);
 }
 
 .submit-btn {
@@ -1076,10 +1160,10 @@ a {
 }
 
 /* =========================================
-   15. FOOTER & PORTAL MODAL
+15. FOOTER & PORTAL MODAL
    ========================================= */
 .main-footer {
-    background-color: var(--ocean-blue-dark);
+    background: linear-gradient(135deg, var(--ocean-blue-dark) 0%, var(--deep-indigo) 100%);
     color: var(--white);
     padding-top: 4rem;
 }
@@ -1089,7 +1173,7 @@ a {
 }
 
 .text-cloudy {
-    color: var(--cloudy-sky) !important;
+    color: var(--accent-light) !important;
 }
 
 .footer-grid {
@@ -1100,10 +1184,11 @@ a {
 }
 
 .footer-desc {
-    color: var(--cloudy-sky);
+    color: var(--accent-light);
     font-size: 0.92rem;
     margin-top: 1rem;
     max-width: 360px;
+    opacity: 0.9;
 }
 
 .footer-links h4 {
@@ -1121,7 +1206,7 @@ a {
 }
 
 .footer-links a {
-    color: var(--cloudy-sky);
+    color: var(--accent-light);
     font-size: 0.92rem;
     transition: var(--transition);
 }
@@ -1132,18 +1217,18 @@ a {
 }
 
 .footer-bottom {
-    background-color: rgba(0, 0, 0, 0.18);
+    background-color: rgba(0, 0, 0, 0.25);
     padding: 1.25rem 0;
     text-align: center;
     font-size: 0.85rem;
-    color: var(--cloudy-sky);
+    color: var(--accent-light);
 }
 
 /* Portal Preview Modal */
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.65);
+    background-color: rgba(13, 7, 43, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1162,7 +1247,7 @@ a {
     padding: 2.25rem;
     border-radius: 18px;
     position: relative;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 25px 50px -12px rgba(13, 7, 43, 0.35);
 }
 
 .modal-close {
@@ -1178,7 +1263,7 @@ a {
 
 .modal-badge {
     display: inline-block;
-    background-color: var(--cloudy-sky);
+    background-color: var(--cloudy-sky-light);
     color: var(--ocean-blue-dark);
     font-size: 0.75rem;
     font-weight: 700;
@@ -1190,7 +1275,7 @@ a {
 
 .modal-box h3 {
     font-family: var(--font-heading);
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     color: var(--text-dark);
     margin-bottom: 0.6rem;
 }
@@ -1220,7 +1305,7 @@ a {
 }
 
 /* =========================================
-   16. RESPONSIVE ADJUSTMENTS (NEWS, CONTACT, FOOTER)
+16. RESPONSIVE ADJUSTMENTS (NEWS, CONTACT, FOOTER)
    ========================================= */
 @media (max-width: 992px) {
     .news-events-grid,
